@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101019" />
+    <meta
+      name="description"
+      content="Phoenix — диспетчерская адаптивного производства. Пересчёт производственного расписания после поломки оборудования."
+    />
+    <title>Phoenix — Адаптивное производство</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#overview">Перейти к содержимому</a>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Phoenix, обзор">
+        <img src="/mark.svg" width="40" height="40" alt="" />
+        <span
+          ><strong>Phoenix</strong><small>Производственная система</small></span
+        >
+      </a>
+      <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav aria-label="Разделы">
+        <a
+          class="nav-link active"
+          href="#overview"
+          data-section="overview"
+          aria-current="location"
+          ><i data-icon="grid"></i>Обзор</a
+        >
+        <a class="nav-link" href="#schedule" data-section="schedule"
+          ><i data-icon="calendar"></i>Расписание</a
+        >
+        <a class="nav-link" href="#incident" data-section="incident"
+          ><i data-icon="activity"></i>Инцидент</a
+        >
+        <a class="nav-link" href="#model" data-section="model"
+          ><i data-icon="layers"></i>Модель расчёта</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-icon"><i data-icon="factory"></i></div>
+        <span><strong>Цех №1</strong><small>Рабочий сценарий</small></span>
+      </div>
+    </aside>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="breadcrumbs">
+          <button
+            class="icon-button menu-toggle"
+            type="button"
+            id="menu"
+            aria-label="Меню"
+            aria-controls="sidebar"
+            aria-expanded="false"
+          >
+            <i data-icon="menu"></i>
+          </button>
+          <i data-icon="factory" class="breadcrumb-icon"></i
+          ><span>Производство</span><b>/</b
+          ><strong id="breadcrumb">Обзор</strong>
+        </div>
+        <div class="top-actions">
+          <span class="connection" id="connection"
+            ><span></span><span id="connection-text">Подключение</span></span
+          >
+          <button class="button outline compact" type="button" data-edit>
+            <i data-icon="sliders"></i><span>Параметры</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="overview">
+        <div class="page-heading">
+          <div>
+            <h1>Обзор производства</h1>
+            <p>Состояние смены и восстановление плана после сбоя.</p>
+          </div>
+          <span class="shift-chip"
+            ><i data-icon="clock"></i><span id="shift-time">Смена</span></span
+          >
+        </div>
+        <div id="startup-error" class="startup-error" hidden role="alert"></div>
+
+        <section class="hero" aria-labelledby="hero-heading">
+          <canvas id="topology" aria-hidden="true"></canvas>
+          <div class="hero-content">
+            <span class="hero-label"
+              ><i data-icon="sparkles"></i> Оптимизация расписания</span
+            >
+            <h2 id="hero-heading">Смена под контролем</h2>
+            <p id="hero-description">
+              Пересчитайте план с учётом простоя оборудования, сроков заказов и
+              стоимости потерь.
+            </p>
+            <div class="hero-actions">
+              <button class="button primary" type="button" id="optimize" disabled>
+                <i data-icon="zap"></i><span>Пересчитать план</span>
+              </button>
+              <button class="button outline" type="button" id="demo-toggle" disabled>
+                <i data-icon="play"></i><span>Демо для жюри</span>
+              </button>
+            </div>
+          </div>
+          <aside class="demo-summary" id="demo-summary" aria-label="Ход демонстрации" hidden>
+            <ol class="demo-steps">
+              <li data-demo-step="normal">Смена</li>
+              <li data-demo-step="failure">Поломка</li>
+              <li data-demo-step="recovered">Восстановление</li>
+            </ol>
+            <div class="demo-reading" aria-live="polite">
+              <span id="demo-caption"></span>
+              <strong id="demo-value"></strong>
+              <span id="demo-detail"></span>
+            </div>
+          </aside>
+        </section>
+
+        <section
+          aria-label="Показатели плана"
+          class="metrics"
+          id="metrics"
+          aria-live="polite"
+        ></section>
+
+        <div class="operations">
+          <section
+            class="panel schedule-panel"
+            id="schedule"
+            aria-labelledby="schedule-heading"
+          >
+            <div class="panel-head">
+              <div>
+                <h2 id="schedule-heading">Расписание смены</h2>
+                <p id="schedule-description">Загрузка по оборудованию</p>
+              </div>
+              <div class="segments" role="group" aria-label="Версия расписания">
+                <button data-view="baseline" type="button" aria-pressed="false">
+                  До
+                </button>
+                <button data-view="optimized" type="button" aria-pressed="true">
+                  После
+                </button>
+              </div>
+            </div>
+            <div
+              class="chart-scroll"
+              tabindex="0"
+              aria-label="График расписания с горизонтальной прокруткой"
+            >
+              <div id="chart" class="chart">
+                <p class="placeholder">Загружаем график…</p>
+              </div>
+            </div>
+            <div class="legend">
+              <span><b class="swatch planned"></b>В срок</span
+              ><span><b class="swatch moved"></b>Перенос</span>
+              <span><b class="swatch delayed"></b>Опоздание</span
+              ><span><b class="swatch lost"></b>Списание</span>
+              <span><b class="swatch outage"></b>Простой</span>
+            </div>
+          </section>
+
+          <section
+            class="panel incident-panel"
+            id="incident"
+            aria-labelledby="incident-heading"
+          >
+            <div class="panel-head">
+              <div>
+                <h2 id="incident-heading">Инцидент</h2>
+                <p>Состояние оборудования</p>
+              </div>
+              <span class="incident-icon"><i data-icon="alert"></i></span>
+            </div>
+            <div id="incident-details" class="incident-details">
+              <p class="placeholder">Загружаем данные…</p>
+            </div>
+            <button
+              class="button outline incident-action"
+              type="button"
+              data-edit="incident"
+            >
+              <i data-icon="settings"></i>Изменить сценарий
+            </button>
+          </section>
+        </div>
+
+        <section class="panel orders-panel" aria-labelledby="orders-heading">
+          <div class="panel-head">
+            <div>
+              <h2 id="orders-heading">Партии в плане</h2>
+              <p id="orders-description">Сроки и результаты по каждой партии</p>
+            </div>
+            <label class="filter"
+              ><span class="sr-only">Показать партии</span
+              ><select id="order-filter">
+                <option value="all">Все партии</option>
+                <option value="on_time">В срок</option>
+                <option value="late">С опозданием</option>
+                <option value="unfulfilled">Не выполнены</option>
+              </select></label
+            >
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Партия</th>
+                  <th scope="col">Оборудование</th>
+                  <th scope="col">Дедлайн</th>
+                  <th scope="col">Окончание</th>
+                  <th scope="col">Приоритет</th>
+                  <th scope="col">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section
+          class="panel model-panel"
+          id="model"
+          aria-labelledby="model-heading"
+        >
+          <div class="panel-head">
+            <div>
+              <h2 id="model-heading">Модель расчёта</h2>
+              <p>Как Phoenix оценивает допустимые расписания</p>
+            </div>
+            <button
+              class="button outline compact"
+              type="button"
+              data-edit="weights"
+            >
+              <i data-icon="sliders"></i><span>Коэффициенты</span>
+            </button>
+          </div>
+          <div class="model-body">
+            <div class="formula">
+              <span>ЦЕЛЕВАЯ ФУНКЦИЯ</span>
+              <div aria-label="Минимум суммы четырёх взвешенных видов потерь">
+                <em>ℒ</em> = αL<sub>d</sub> + βL<sub>c</sub> + γL<sub>w</sub> +
+                δL<sub>u</sub>
+              </div>
+              <small
+                >L<sub>d</sub> = ∑ w<sub>i</sub> max(0, C<sub>i</sub> −
+                D<sub>i</sub>)</small
+              >
+            </div>
+            <dl class="model-metrics" id="model-metrics"></dl>
+          </div>
+        </section>
+        <footer>
+          <span>Phoenix</span> <span>Адаптивное производство</span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="editor" aria-labelledby="editor-heading">
+      <form id="scenario-form">
+        <div class="dialog-head">
+          <div>
+            <h2 id="editor-heading">Параметры сценария</h2>
+            <p>Смена, поломка, партии и приоритеты расчёта.</p>
+          </div>
+          <button
+            class="icon-button"
+            type="button"
+            data-close
+            aria-label="Закрыть"
+          >
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <div
+            class="editor-tabs segments"
+            role="group"
+            aria-label="Параметры раздела"
+          >
+            <button
+              type="button"
+              data-editor-tab="incident"
+              aria-pressed="true"
+            >
+              Смена и поломка
+            </button>
+            <button type="button" data-editor-tab="jobs" aria-pressed="false">
+              Партии
+            </button>
+            <button
+              type="button"
+              data-editor-tab="weights"
+              aria-pressed="false"
+            >
+              Коэффициенты
+            </button>
+          </div>
+          <div id="editor-fields"></div>
+        </div>
+        <div class="dialog-actions">
+          <p id="form-error" role="alert" hidden></p>
+          <div>
+            <button type="button" class="button outline" data-close>
+              Отмена</button
+            ><button type="submit" class="button primary" id="save">
+              <i data-icon="zap"></i>Рассчитать
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
