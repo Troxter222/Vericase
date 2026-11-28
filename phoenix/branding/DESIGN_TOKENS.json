@@ -1,0 +1,23 @@
+{
+  "name": "Warm Intelligence",
+  "color": {
+    "light": {
+      "background": "#FAF7F2", "sidebar": "#FFFDFC", "surface": "#F3EDE4", "surface-elevated": "#FFFFFF",
+      "text-primary": "#30231C", "text-secondary": "#65574B", "heading": "#503522", "border": "#E7DED2",
+      "accent": "#D5B26F", "accent-hover": "#E4C693", "accent-ink": "#6D4820",
+      "success": "#426849", "warning": "#825619", "danger": "#9D3F3D",
+      "chart-baseline": "#756657", "chart-phoenix": "#956426", "chart-alternate": "#536E60", "chart-secondary": "#81658A"
+    },
+    "dark": {
+      "background": "#211915", "sidebar": "#281E19", "surface": "#30241E", "surface-elevated": "#362923",
+      "text-primary": "#F6EAD9", "text-secondary": "#C5AE99", "heading": "#F3DAB6", "border": "#594637",
+      "accent": "#D5B26F", "accent-hover": "#E4C693", "accent-ink": "#F0CA86",
+      "success": "#A8C49D", "warning": "#E7B978", "danger": "#F0A19C",
+      "chart-baseline": "#C6B4A2", "chart-phoenix": "#E4B871", "chart-alternate": "#A0BEAB", "chart-secondary": "#D3B0DF"
+    },
+    "on-accent": "#30231C"
+  },
+  "type": { "body": "Inter", "display": "Lora", "technical": "JetBrains Mono" },
+  "space": { "unit": 8, "control": 10, "card": 16, "panel": 24 },
+  "motion": { "instant": 120, "panel": 240, "chart": 360, "ease": "cubic-bezier(.22,.65,.32,1)" }
+}

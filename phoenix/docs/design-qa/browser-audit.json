@@ -1,0 +1,776 @@
+[
+  {
+    "name": "1920x1080",
+    "initial": {
+      "assetBytes": 615991,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          84
+        ],
+        [
+          "first-contentful-paint",
+          252
+        ]
+      ],
+      "readyMs": 513
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "twin",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "schedule",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "products",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "equipment",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "workforce",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "scenarios",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "diagnostics",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "lab",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "benchmark",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "model",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "impact",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "reports",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      },
+      {
+        "id": "demo",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [
+          1030,
+          1046
+        ],
+        "height": 1080
+      },
+      {
+        "id": "settings",
+        "x": 1920,
+        "viewport": 1920,
+        "boardsBottom": [],
+        "height": 1080
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "2560x1440",
+    "initial": {
+      "assetBytes": 591419,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          68
+        ],
+        [
+          "first-contentful-paint",
+          276
+        ]
+      ],
+      "readyMs": 459
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "twin",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "schedule",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "products",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "equipment",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "workforce",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "scenarios",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "diagnostics",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "lab",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "benchmark",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "model",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "impact",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "reports",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      },
+      {
+        "id": "demo",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [
+          1030,
+          1046
+        ],
+        "height": 1440
+      },
+      {
+        "id": "settings",
+        "x": 2560,
+        "viewport": 2560,
+        "boardsBottom": [],
+        "height": 1440
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1440x900",
+    "initial": {
+      "assetBytes": 591419,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          72
+        ],
+        [
+          "first-contentful-paint",
+          236
+        ]
+      ],
+      "readyMs": 415
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "twin",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "schedule",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "products",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "equipment",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "workforce",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "scenarios",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "diagnostics",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "lab",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "benchmark",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "model",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "impact",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "reports",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      },
+      {
+        "id": "demo",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [
+          1064,
+          1080
+        ],
+        "height": 900
+      },
+      {
+        "id": "settings",
+        "x": 1440,
+        "viewport": 1440,
+        "boardsBottom": [],
+        "height": 900
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "1366x768",
+    "initial": {
+      "assetBytes": 591419,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          108
+        ],
+        [
+          "first-contentful-paint",
+          256
+        ]
+      ],
+      "readyMs": 490
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "twin",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "schedule",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "products",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "equipment",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "workforce",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "scenarios",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "diagnostics",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "lab",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "benchmark",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "model",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "impact",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "reports",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      },
+      {
+        "id": "demo",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [
+          1090,
+          1109
+        ],
+        "height": 768
+      },
+      {
+        "id": "settings",
+        "x": 1366,
+        "viewport": 1366,
+        "boardsBottom": [],
+        "height": 768
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "768x1024",
+    "initial": {
+      "assetBytes": 615991,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          80
+        ],
+        [
+          "first-contentful-paint",
+          208
+        ]
+      ],
+      "readyMs": 480
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "twin",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "schedule",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "products",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "equipment",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "workforce",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "scenarios",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "diagnostics",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "lab",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "benchmark",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "model",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "impact",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "reports",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      },
+      {
+        "id": "demo",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [
+          1217,
+          1992
+        ],
+        "height": 1024
+      },
+      {
+        "id": "settings",
+        "x": 768,
+        "viewport": 768,
+        "boardsBottom": [],
+        "height": 1024
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "390x844",
+    "initial": {
+      "assetBytes": 615991,
+      "lazyBeforeLoad": [],
+      "paint": [
+        [
+          "first-paint",
+          72
+        ],
+        [
+          "first-contentful-paint",
+          176
+        ]
+      ],
+      "readyMs": 441
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "twin",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "schedule",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "products",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "equipment",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "workforce",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "scenarios",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "diagnostics",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "lab",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "benchmark",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "model",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "impact",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "reports",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      },
+      {
+        "id": "demo",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [
+          1468,
+          2353
+        ],
+        "height": 844
+      },
+      {
+        "id": "settings",
+        "x": 390,
+        "viewport": 390,
+        "boardsBottom": [],
+        "height": 844
+      }
+    ],
+    "errors": []
+  }
+]

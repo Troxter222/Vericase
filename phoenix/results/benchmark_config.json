@@ -1,0 +1,70 @@
+{
+  "scenario_families": [
+    "normal",
+    "mixer",
+    "simultaneous"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "solver_seed": 101,
+  "algorithms": [
+    "fifo",
+    "spt",
+    "edd",
+    "wspt",
+    "critical_ratio",
+    "greedy",
+    "cp_sat",
+    "hybrid"
+  ],
+  "per_decision_s": 0.35,
+  "deterministic_budget_multiplier": 0.15,
+  "threads": 1,
+  "scaling_sizes": [
+    3,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "repair_durations": [
+    10,
+    20,
+    32,
+    55,
+    90
+  ],
+  "stress_families": [
+    "sole_oven",
+    "all_mixers",
+    "staff",
+    "materials",
+    "tight",
+    "peak",
+    "repeated",
+    "long_repair",
+    "repair_extension",
+    "restricted_capacity",
+    "light",
+    "loose",
+    "high_utilization",
+    "oven",
+    "stress",
+    "critical_staff",
+    "decision_timeout"
+  ],
+  "synthetic": true
+}

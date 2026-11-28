@@ -1,0 +1,27 @@
+services:
+  phoenix:
+    build: .
+    ports:
+      - "127.0.0.1:${PHOENIX_PORT:-8000}:8000"
+    environment:
+      PHOENIX_DATABASE_URL: "${PHOENIX_DATABASE_URL:-sqlite:////state/phoenix.sqlite3}"
+      PHOENIX_FRONTEND: /opt/phoenix/frontend
+    volumes:
+      - phoenix-data:/state
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=2)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  postgres:
+    image: postgres:17
+    profiles: [postgres]
+    environment:
+      POSTGRES_DB: phoenix
+      POSTGRES_USER: phoenix
+      POSTGRES_PASSWORD: "${PHOENIX_POSTGRES_PASSWORD:-phoenix-local}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+volumes:
+  phoenix-data:
+  postgres-data:

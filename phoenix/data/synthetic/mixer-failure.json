@@ -1,0 +1,13 @@
+{
+  "machines": [
+    {"id": "M1", "available_at": 0},
+    {"id": "M2", "available_at": 35}
+  ],
+  "jobs": [
+    {"id": "E", "duration": 15, "deadline": 75, "priority": 1},
+    {"id": "D", "duration": 25, "deadline": 65, "priority": 1},
+    {"id": "C", "duration": 10, "deadline": 45, "priority": 1},
+    {"id": "B", "duration": 15, "deadline": 40, "priority": 2},
+    {"id": "A", "duration": 20, "deadline": 30, "priority": 5}
+  ]
+}

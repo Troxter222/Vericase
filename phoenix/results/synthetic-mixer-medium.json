@@ -1,0 +1,579 @@
+{
+  "parameters": {
+    "preset": "mixer",
+    "size": 20,
+    "seeds": [
+      1
+    ],
+    "algorithms": [
+      "edd",
+      "cp_sat"
+    ],
+    "objective": "tardiness",
+    "time_limit": 3.0,
+    "compare_static": true
+  },
+  "synthetic": true,
+  "runs": [
+    {
+      "seed": 1,
+      "algorithm": "edd",
+      "adaptive": true,
+      "status": "FEASIBLE",
+      "delay": 2857,
+      "cost": 13808,
+      "waste": 0,
+      "unfulfilled": 289800,
+      "stability": 0,
+      "makespan": 239,
+      "late_fees": 176755,
+      "overtime": 64,
+      "changeovers": 8,
+      "late_or_missing_quantity": 678,
+      "dropped_count": 5,
+      "weighted_tardiness": 2857,
+      "total_tardiness": 939,
+      "mean_tardiness": 62.6,
+      "max_tardiness": 128,
+      "completed_jobs": 15,
+      "late_jobs": 15,
+      "on_time_rate": 0.0,
+      "on_time_quantity_rate": 0.0,
+      "completed_quantity": 517,
+      "plan_rate": 0.7625368731563422,
+      "unfulfilled_quantity": 161,
+      "machine_utilization": 0.23363095238095238,
+      "worker_utilization": 0.3516666666666667,
+      "economic_loss": 480363,
+      "estimated_idle_cost": 5350,
+      "idle_machine_minutes": 1784,
+      "running_machines": 0,
+      "failed_machines": 0,
+      "rescheduling_latency_ms": 37.13595199997144,
+      "computational_time_ms": 132.8110879999258,
+      "wasted_quantity": 0,
+      "loss": 78462
+    },
+    {
+      "seed": 1,
+      "algorithm": "edd",
+      "adaptive": false,
+      "status": "FEASIBLE",
+      "delay": 2812,
+      "cost": 12182,
+      "waste": 0,
+      "unfulfilled": 379800,
+      "stability": 0,
+      "makespan": 236,
+      "late_fees": 159299,
+      "overtime": 67,
+      "changeovers": 7,
+      "late_or_missing_quantity": 678,
+      "dropped_count": 7,
+      "weighted_tardiness": 2812,
+      "total_tardiness": 801,
+      "mean_tardiness": 61.61538461538461,
+      "max_tardiness": 113,
+      "completed_jobs": 13,
+      "late_jobs": 13,
+      "on_time_rate": 0.0,
+      "on_time_quantity_rate": 0.0,
+      "completed_quantity": 467,
+      "plan_rate": 0.6887905604719764,
+      "unfulfilled_quantity": 211,
+      "machine_utilization": 0.20535714285714285,
+      "worker_utilization": 0.30583333333333335,
+      "economic_loss": 551281,
+      "estimated_idle_cost": 5574,
+      "idle_machine_minutes": 1858,
+      "running_machines": 0,
+      "failed_machines": 0,
+      "rescheduling_latency_ms": 30.226481000227068,
+      "computational_time_ms": 30.226481000227068,
+      "wasted_quantity": 0,
+      "loss": 108659
+    },
+    {
+      "seed": 1,
+      "algorithm": "cp_sat",
+      "adaptive": true,
+      "status": "FEASIBLE",
+      "delay": 185,
+      "cost": 5429,
+      "waste": 0,
+      "unfulfilled": 864000,
+      "stability": 0,
+      "makespan": 135,
+      "late_fees": 10348,
+      "overtime": 0,
+      "changeovers": 1,
+      "late_or_missing_quantity": 535,
+      "dropped_count": 14,
+      "weighted_tardiness": 185,
+      "total_tardiness": 98,
+      "mean_tardiness": 16.333333333333332,
+      "max_tardiness": 69,
+      "completed_jobs": 6,
+      "late_jobs": 2,
+      "on_time_rate": 0.2,
+      "on_time_quantity_rate": 0.21091445427728614,
+      "completed_quantity": 198,
+      "plan_rate": 0.2920353982300885,
+      "unfulfilled_quantity": 480,
+      "machine_utilization": 0.09255952380952381,
+      "worker_utilization": 0.14583333333333331,
+      "economic_loss": 879777,
+      "estimated_idle_cost": 6481,
+      "idle_machine_minutes": 2160,
+      "running_machines": 0,
+      "failed_machines": 0,
+      "rescheduling_latency_ms": 928.7377979999292,
+      "computational_time_ms": 3549.7132460000103,
+      "wasted_quantity": 0,
+      "loss": 211879
+    }
+  ],
+  "summary": [
+    {
+      "algorithm": "cp_sat",
+      "adaptive": true,
+      "runs": 1,
+      "metrics": {
+        "weighted_tardiness": {
+          "mean": 185.0,
+          "median": 185.0,
+          "std": 0.0,
+          "min": 185.0,
+          "max": 185.0,
+          "ci95": null
+        },
+        "total_tardiness": {
+          "mean": 98.0,
+          "median": 98.0,
+          "std": 0.0,
+          "min": 98.0,
+          "max": 98.0,
+          "ci95": null
+        },
+        "mean_tardiness": {
+          "mean": 16.333333333333332,
+          "median": 16.333333333333332,
+          "std": 0.0,
+          "min": 16.333333333333332,
+          "max": 16.333333333333332,
+          "ci95": null
+        },
+        "max_tardiness": {
+          "mean": 69.0,
+          "median": 69.0,
+          "std": 0.0,
+          "min": 69.0,
+          "max": 69.0,
+          "ci95": null
+        },
+        "economic_loss": {
+          "mean": 879777.0,
+          "median": 879777.0,
+          "std": 0.0,
+          "min": 879777.0,
+          "max": 879777.0,
+          "ci95": null
+        },
+        "on_time_rate": {
+          "mean": 0.2,
+          "median": 0.2,
+          "std": 0.0,
+          "min": 0.2,
+          "max": 0.2,
+          "ci95": null
+        },
+        "on_time_quantity_rate": {
+          "mean": 0.21091445427728614,
+          "median": 0.21091445427728614,
+          "std": 0.0,
+          "min": 0.21091445427728614,
+          "max": 0.21091445427728614,
+          "ci95": null
+        },
+        "completed_quantity": {
+          "mean": 198.0,
+          "median": 198.0,
+          "std": 0.0,
+          "min": 198.0,
+          "max": 198.0,
+          "ci95": null
+        },
+        "unfulfilled_quantity": {
+          "mean": 480.0,
+          "median": 480.0,
+          "std": 0.0,
+          "min": 480.0,
+          "max": 480.0,
+          "ci95": null
+        },
+        "wasted_quantity": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "machine_utilization": {
+          "mean": 0.09255952380952381,
+          "median": 0.09255952380952381,
+          "std": 0.0,
+          "min": 0.09255952380952381,
+          "max": 0.09255952380952381,
+          "ci95": null
+        },
+        "worker_utilization": {
+          "mean": 0.14583333333333331,
+          "median": 0.14583333333333331,
+          "std": 0.0,
+          "min": 0.14583333333333331,
+          "max": 0.14583333333333331,
+          "ci95": null
+        },
+        "cost": {
+          "mean": 5429.0,
+          "median": 5429.0,
+          "std": 0.0,
+          "min": 5429.0,
+          "max": 5429.0,
+          "ci95": null
+        },
+        "makespan": {
+          "mean": 135.0,
+          "median": 135.0,
+          "std": 0.0,
+          "min": 135.0,
+          "max": 135.0,
+          "ci95": null
+        },
+        "rescheduling_latency_ms": {
+          "mean": 928.7377979999292,
+          "median": 928.7377979999292,
+          "std": 0.0,
+          "min": 928.7377979999292,
+          "max": 928.7377979999292,
+          "ci95": null
+        },
+        "computational_time_ms": {
+          "mean": 3549.7132460000103,
+          "median": 3549.7132460000103,
+          "std": 0.0,
+          "min": 3549.7132460000103,
+          "max": 3549.7132460000103,
+          "ci95": null
+        }
+      }
+    },
+    {
+      "algorithm": "edd",
+      "adaptive": false,
+      "runs": 1,
+      "metrics": {
+        "weighted_tardiness": {
+          "mean": 2812.0,
+          "median": 2812.0,
+          "std": 0.0,
+          "min": 2812.0,
+          "max": 2812.0,
+          "ci95": null
+        },
+        "total_tardiness": {
+          "mean": 801.0,
+          "median": 801.0,
+          "std": 0.0,
+          "min": 801.0,
+          "max": 801.0,
+          "ci95": null
+        },
+        "mean_tardiness": {
+          "mean": 61.61538461538461,
+          "median": 61.61538461538461,
+          "std": 0.0,
+          "min": 61.61538461538461,
+          "max": 61.61538461538461,
+          "ci95": null
+        },
+        "max_tardiness": {
+          "mean": 113.0,
+          "median": 113.0,
+          "std": 0.0,
+          "min": 113.0,
+          "max": 113.0,
+          "ci95": null
+        },
+        "economic_loss": {
+          "mean": 551281.0,
+          "median": 551281.0,
+          "std": 0.0,
+          "min": 551281.0,
+          "max": 551281.0,
+          "ci95": null
+        },
+        "on_time_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "on_time_quantity_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "completed_quantity": {
+          "mean": 467.0,
+          "median": 467.0,
+          "std": 0.0,
+          "min": 467.0,
+          "max": 467.0,
+          "ci95": null
+        },
+        "unfulfilled_quantity": {
+          "mean": 211.0,
+          "median": 211.0,
+          "std": 0.0,
+          "min": 211.0,
+          "max": 211.0,
+          "ci95": null
+        },
+        "wasted_quantity": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "machine_utilization": {
+          "mean": 0.20535714285714285,
+          "median": 0.20535714285714285,
+          "std": 0.0,
+          "min": 0.20535714285714285,
+          "max": 0.20535714285714285,
+          "ci95": null
+        },
+        "worker_utilization": {
+          "mean": 0.30583333333333335,
+          "median": 0.30583333333333335,
+          "std": 0.0,
+          "min": 0.30583333333333335,
+          "max": 0.30583333333333335,
+          "ci95": null
+        },
+        "cost": {
+          "mean": 12182.0,
+          "median": 12182.0,
+          "std": 0.0,
+          "min": 12182.0,
+          "max": 12182.0,
+          "ci95": null
+        },
+        "makespan": {
+          "mean": 236.0,
+          "median": 236.0,
+          "std": 0.0,
+          "min": 236.0,
+          "max": 236.0,
+          "ci95": null
+        },
+        "rescheduling_latency_ms": {
+          "mean": 30.226481000227068,
+          "median": 30.226481000227068,
+          "std": 0.0,
+          "min": 30.226481000227068,
+          "max": 30.226481000227068,
+          "ci95": null
+        },
+        "computational_time_ms": {
+          "mean": 30.226481000227068,
+          "median": 30.226481000227068,
+          "std": 0.0,
+          "min": 30.226481000227068,
+          "max": 30.226481000227068,
+          "ci95": null
+        }
+      },
+      "paired_economic_delta": {
+        "mean": -328496.0,
+        "median": -328496.0,
+        "std": 0.0,
+        "min": -328496.0,
+        "max": -328496.0,
+        "ci95": null
+      },
+      "paired_volume_delta": {
+        "mean": -269.0,
+        "median": -269.0,
+        "std": 0.0,
+        "min": -269.0,
+        "max": -269.0,
+        "ci95": null
+      },
+      "phoenix_win_rate": 0.0,
+      "equal_economic_rate": 0.0
+    },
+    {
+      "algorithm": "edd",
+      "adaptive": true,
+      "runs": 1,
+      "metrics": {
+        "weighted_tardiness": {
+          "mean": 2857.0,
+          "median": 2857.0,
+          "std": 0.0,
+          "min": 2857.0,
+          "max": 2857.0,
+          "ci95": null
+        },
+        "total_tardiness": {
+          "mean": 939.0,
+          "median": 939.0,
+          "std": 0.0,
+          "min": 939.0,
+          "max": 939.0,
+          "ci95": null
+        },
+        "mean_tardiness": {
+          "mean": 62.6,
+          "median": 62.6,
+          "std": 0.0,
+          "min": 62.6,
+          "max": 62.6,
+          "ci95": null
+        },
+        "max_tardiness": {
+          "mean": 128.0,
+          "median": 128.0,
+          "std": 0.0,
+          "min": 128.0,
+          "max": 128.0,
+          "ci95": null
+        },
+        "economic_loss": {
+          "mean": 480363.0,
+          "median": 480363.0,
+          "std": 0.0,
+          "min": 480363.0,
+          "max": 480363.0,
+          "ci95": null
+        },
+        "on_time_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "on_time_quantity_rate": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "completed_quantity": {
+          "mean": 517.0,
+          "median": 517.0,
+          "std": 0.0,
+          "min": 517.0,
+          "max": 517.0,
+          "ci95": null
+        },
+        "unfulfilled_quantity": {
+          "mean": 161.0,
+          "median": 161.0,
+          "std": 0.0,
+          "min": 161.0,
+          "max": 161.0,
+          "ci95": null
+        },
+        "wasted_quantity": {
+          "mean": 0.0,
+          "median": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "ci95": null
+        },
+        "machine_utilization": {
+          "mean": 0.23363095238095238,
+          "median": 0.23363095238095238,
+          "std": 0.0,
+          "min": 0.23363095238095238,
+          "max": 0.23363095238095238,
+          "ci95": null
+        },
+        "worker_utilization": {
+          "mean": 0.3516666666666667,
+          "median": 0.3516666666666667,
+          "std": 0.0,
+          "min": 0.3516666666666667,
+          "max": 0.3516666666666667,
+          "ci95": null
+        },
+        "cost": {
+          "mean": 13808.0,
+          "median": 13808.0,
+          "std": 0.0,
+          "min": 13808.0,
+          "max": 13808.0,
+          "ci95": null
+        },
+        "makespan": {
+          "mean": 239.0,
+          "median": 239.0,
+          "std": 0.0,
+          "min": 239.0,
+          "max": 239.0,
+          "ci95": null
+        },
+        "rescheduling_latency_ms": {
+          "mean": 37.13595199997144,
+          "median": 37.13595199997144,
+          "std": 0.0,
+          "min": 37.13595199997144,
+          "max": 37.13595199997144,
+          "ci95": null
+        },
+        "computational_time_ms": {
+          "mean": 132.8110879999258,
+          "median": 132.8110879999258,
+          "std": 0.0,
+          "min": 132.8110879999258,
+          "max": 132.8110879999258,
+          "ci95": null
+        }
+      },
+      "paired_economic_delta": {
+        "mean": -399414.0,
+        "median": -399414.0,
+        "std": 0.0,
+        "min": -399414.0,
+        "max": -399414.0,
+        "ci95": null
+      },
+      "paired_volume_delta": {
+        "mean": -319.0,
+        "median": -319.0,
+        "std": 0.0,
+        "min": -319.0,
+        "max": -319.0,
+        "ci95": null
+      },
+      "phoenix_win_rate": 0.0,
+      "equal_economic_rate": 0.0
+    }
+  ]
+}

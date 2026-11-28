@@ -1,0 +1,1697 @@
+{
+  "name": "Single Mixer Failure",
+  "horizon": 180,
+  "synthetic": true,
+  "seed": 1,
+  "machines": [
+    {
+      "id": "PREP",
+      "name": "Подготовительный пост",
+      "stage": "preparation",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "MX-01",
+      "name": "Тестомес 01",
+      "stage": "mixing",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {
+        "cake": {
+          "bread": 3
+        },
+        "bread": {
+          "cake": 2
+        }
+      }
+    },
+    {
+      "id": "MX-02",
+      "name": "Тестомес 02",
+      "stage": "mixing",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {
+        "cake": {
+          "bread": 3
+        },
+        "bread": {
+          "cake": 2
+        }
+      }
+    },
+    {
+      "id": "FORM",
+      "name": "Формовочная станция",
+      "stage": "forming",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "MANUAL",
+      "name": "Ручной пост",
+      "stage": "forming",
+      "kind": "manual",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "OV-01",
+      "name": "Печь 01",
+      "stage": "baking",
+      "kind": "equipment",
+      "capacity": 2,
+      "windows": null,
+      "cost_per_minute": 20,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "OV-02",
+      "name": "Печь 02",
+      "stage": "baking",
+      "kind": "equipment",
+      "capacity": 2,
+      "windows": null,
+      "cost_per_minute": 20,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "COOL",
+      "name": "Камера охлаждения",
+      "stage": "cooling",
+      "kind": "equipment",
+      "capacity": 3,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "DECOR",
+      "name": "Пост декорирования",
+      "stage": "decorating",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    },
+    {
+      "id": "PACK",
+      "name": "Линия упаковки",
+      "stage": "packing",
+      "kind": "equipment",
+      "capacity": 1,
+      "windows": null,
+      "cost_per_minute": 8,
+      "idle_cost_per_minute": 3,
+      "setup": {}
+    }
+  ],
+  "workers": [
+    {
+      "id": "W-01",
+      "name": "Оператор 1",
+      "skills": {
+        "dough": 2
+      },
+      "windows": [
+        {
+          "start": 0,
+          "end": 180
+        }
+      ],
+      "regular_end": 135,
+      "cost_per_minute": 10,
+      "overtime_per_minute": 6
+    },
+    {
+      "id": "W-02",
+      "name": "Оператор 2",
+      "skills": {
+        "dough": 1
+      },
+      "windows": [
+        {
+          "start": 0,
+          "end": 180
+        }
+      ],
+      "regular_end": 135,
+      "cost_per_minute": 11,
+      "overtime_per_minute": 6
+    },
+    {
+      "id": "W-03",
+      "name": "Оператор 3",
+      "skills": {
+        "oven": 2
+      },
+      "windows": [
+        {
+          "start": 0,
+          "end": 180
+        }
+      ],
+      "regular_end": 135,
+      "cost_per_minute": 12,
+      "overtime_per_minute": 6
+    },
+    {
+      "id": "W-04",
+      "name": "Оператор 4",
+      "skills": {
+        "finish": 2
+      },
+      "windows": [
+        {
+          "start": 0,
+          "end": 180
+        }
+      ],
+      "regular_end": 135,
+      "cost_per_minute": 13,
+      "overtime_per_minute": 6
+    },
+    {
+      "id": "W-05",
+      "name": "Оператор 5",
+      "skills": {
+        "finish": 1
+      },
+      "windows": [
+        {
+          "start": 0,
+          "end": 180
+        }
+      ],
+      "regular_end": 135,
+      "cost_per_minute": 14,
+      "overtime_per_minute": 6
+    }
+  ],
+  "materials": [
+    {
+      "id": "flour",
+      "quantity": 24,
+      "available_at": 0
+    }
+  ],
+  "jobs": [
+    {
+      "id": "J-001",
+      "product": "cake",
+      "name": "Медовый торт",
+      "quantity": 31,
+      "release": 0,
+      "deadline": 48,
+      "priority": 4,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 107,
+      "shipment": "S-01",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 2,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 9,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 11,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 4,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 8,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 13,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 15,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 9,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-002",
+      "product": "bread",
+      "name": "Сдобная булочка",
+      "quantity": 24,
+      "release": 4,
+      "deadline": 66,
+      "priority": 1,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 105,
+      "shipment": "S-01",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 10,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 10,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 9,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-003",
+      "product": "cake",
+      "name": "Медовый торт",
+      "quantity": 32,
+      "release": 8,
+      "deadline": 78,
+      "priority": 4,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 241,
+      "shipment": "S-01",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 7,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 9,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 7,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 11,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 11,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 13,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 9,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-004",
+      "product": "cake",
+      "name": "Медовый торт",
+      "quantity": 24,
+      "release": 12,
+      "deadline": 65,
+      "priority": 3,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 130,
+      "shipment": "S-02",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 10,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 7,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 11,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 12,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 14,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-005",
+      "product": "bread",
+      "name": "Сдобная булочка",
+      "quantity": 49,
+      "release": 16,
+      "deadline": 90,
+      "priority": 4,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 250,
+      "shipment": "S-02",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 10,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 11,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 13,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 8,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-006",
+      "product": "bread",
+      "name": "Сдобная булочка",
+      "quantity": 41,
+      "release": 20,
+      "deadline": 67,
+      "priority": 4,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 269,
+      "shipment": "S-02",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 10,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 7,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 11,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 13,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 15,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 7,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-007",
+      "product": "cake",
+      "name": "Медовый торт",
+      "quantity": 20,
+      "release": 24,
+      "deadline": 85,
+      "priority": 5,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 251,
+      "shipment": "S-03",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 11,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 13,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 7,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 11,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 12,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 14,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 9,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 5,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    },
+    {
+      "id": "J-008",
+      "product": "bread",
+      "name": "Сдобная булочка",
+      "quantity": 32,
+      "release": 28,
+      "deadline": 95,
+      "priority": 5,
+      "unit_price": 6400,
+      "unit_cost": 2300,
+      "unit_margin": 1800,
+      "late_fee_per_minute": 188,
+      "shipment": "S-03",
+      "storage": "Сухая зона или охлаждение по маршруту",
+      "operations": [
+        {
+          "id": "preparation",
+          "name": "Подготовка",
+          "predecessors": [],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PREP",
+              "duration": 3,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {
+            "flour": 3
+          },
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "mixing",
+          "name": "Замешивание",
+          "predecessors": [
+            "preparation"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "MX-01",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MX-02",
+              "duration": 10,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "dough",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 120
+        },
+        {
+          "id": "forming",
+          "name": "Формирование",
+          "predecessors": [
+            "mixing"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "FORM",
+              "duration": 8,
+              "load": 1
+            },
+            {
+              "machine": "MANUAL",
+              "duration": 12,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "transfer",
+          "restart_cost": 30
+        },
+        {
+          "id": "baking",
+          "name": "Выпечка",
+          "predecessors": [
+            "forming"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "OV-01",
+              "duration": 11,
+              "load": 1
+            },
+            {
+              "machine": "OV-02",
+              "duration": 13,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "oven",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "cooling",
+          "name": "Охлаждение",
+          "predecessors": [
+            "baking"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "COOL",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "decorating",
+          "name": "Декорирование",
+          "predecessors": [
+            "cooling"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "DECOR",
+              "duration": 4,
+              "load": 1
+            }
+          ],
+          "workers": [
+            {
+              "skill": "finish",
+              "level": 1,
+              "count": 1
+            }
+          ],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        },
+        {
+          "id": "packing",
+          "name": "Упаковка",
+          "predecessors": [
+            "decorating"
+          ],
+          "max_wait": {},
+          "modes": [
+            {
+              "machine": "PACK",
+              "duration": 6,
+              "load": 1
+            }
+          ],
+          "workers": [],
+          "materials": {},
+          "interruption": "resume",
+          "restart_cost": 30
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": 10,
+      "type": "MACHINE_FAILURE",
+      "resource": "MX-01",
+      "duration": 32,
+      "estimate": 25,
+      "policy": null
+    }
+  ]
+}

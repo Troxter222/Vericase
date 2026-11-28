@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>PHOENIX · Warm Intelligence</title>
+<link rel="icon" href="assets/phoenix-mark.svg" type="image/svg+xml">
+<style>
+:root{--base:#FAF7F2;--surface:#FFFDFC;--line:#E7DED2;--accent:#D5B26F;--ink:#503522;--muted:#65574B;--success:#426849;font:16px system-ui,sans-serif;color:var(--ink);background:var(--base)}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer{padding:10px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface)}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);justify-content:space-between}
+.brand{font-weight:750;letter-spacing:.1em;margin-right:6px;display:inline-flex;align-items:center;gap:8px}
+.brand img{height:28px;width:28px}
+button,select,a{color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:7px 11px;text-decoration:none}
+button:hover,a:hover,select:hover{border-color:var(--ink)}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.43;cursor:default}button{cursor:pointer}
+.live{background:var(--accent);font-weight:650}.stage{display:grid;place-items:center;align-content:center;padding:14px;min-height:0;gap:10px}
+.slide{width:min(100%,calc((100dvh - 10rem) * 16 / 9));height:auto;border:1px solid var(--line);box-shadow:0 18px 50px #50352218;animation:appear .24s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.position,#timer{color:var(--muted);font-variant-numeric:tabular-nums;min-width:6ch;text-align:center}
+progress{width:100%;height:6px;display:block;accent-color:var(--ink)}
+.notes{width:min(100%,820px);padding:12px 16px;border:1px solid var(--line);background:var(--surface);border-radius:12px;white-space:pre-wrap;font-size:.9rem;line-height:1.55}
+#teaching,.detail-panel{width:min(100%,740px);border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:14px}
+.sequence{position:relative;height:38px;background:var(--line);border-radius:10px;margin:9px 0 5px;overflow:hidden}
+.sequence span{position:absolute;inset-block:2px;left:var(--initial);width:var(--width);display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:750;border:1px solid var(--surface);border-radius:7px;transition:left .45s cubic-bezier(.22,.65,.32,1)}
+.sequence.improved span{left:var(--optimal)}[hidden]{display:none!important}
+.cause-flow{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.cause-flow li{border:1px solid var(--line);border-radius:9px;padding:8px 10px;animation:appear .29s calc(var(--step) * 120ms) both}
+.cause-flow li:first-child{border-color:var(--danger);color:var(--danger)}
+.result-row{display:grid;grid-template-columns:72px 1fr 100px;align-items:center;gap:8px;margin:6px 0;font-size:.82rem}
+.result-row i{height:9px;background:var(--muted);border-radius:5px;display:block;width:var(--scale);animation:grow .42s calc(var(--step) * 75ms) both;transform-origin:left}
+.result-row strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.result-row.phoenix i{background:var(--accent)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:650px){header,footer{padding:8px}.stage{padding:5px}.slide{width:100%}.desktop{display:none}#jump{max-width:min(48vw,220px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<span class="brand"><img src="assets/phoenix-mark.svg" alt="">PHOENIX</span>
+<label for="deck">Раздел</label>
+<select id="deck"><option value="main">Основная презентация</option><option value="tech">Техническое приложение</option></select>
+<button id="fullscreen" type="button" class="desktop">На весь экран</button>
+<a id="pdf" href="PHOENIX_MAIN.pdf">PDF</a>
+<a href="demo/PHOENIX_DEMO_FALLBACK.mp4">Запись демо</a>
+<button id="toggle-notes" type="button" aria-expanded="false" aria-controls="notes">Заметки</button>
+<button id="toggle-timer" type="button">Пуск таймера</button>
+<button id="reset-timer" type="button" aria-label="Сбросить таймер">↺</button>
+<time id="timer">00:00</time>
+</header>
+<main class="stage">
+<img id="image" class="slide" width="1280" height="720" src="assets/slides/main-01.png" alt="PHOENIX">
+<section id="notes" class="notes" hidden aria-label="Заметки выступающего"></section>
+<section id="teaching" hidden aria-label="Учебная диаграмма Ганта">
+  <button type="button" id="transform">Оптимизировать очередь</button>
+  <div class="sequence" aria-hidden="true">
+    <span style="--initial:55.56%;--optimal:0%;--width:44.44%">A</span>
+    <span style="--initial:22.22%;--optimal:44.44%;--width:33.33%">B</span>
+    <span style="--initial:0%;--optimal:77.78%;--width:22.22%">C</span>
+  </div>
+  <strong id="loss" aria-live="polite">C → B → A · Loss 75 · 45 мин</strong>
+</section>
+<section id="detail-panel" class="detail-panel" hidden aria-label="Дополнительная визуализация"></section>
+</main>
+<footer>
+<div class="controls">
+<button id="previous" type="button" aria-label="Предыдущий слайд">←</button>
+<span class="position" id="position" aria-live="polite"></span>
+<button id="next" type="button" aria-label="Следующий слайд">→</button>
+<label for="jump">Слайд</label>
+<select id="jump"></select>
+</div>
+<button id="example" hidden type="button" aria-controls="teaching" aria-expanded="false">Показать учебную анимацию</button>
+<button id="detail-toggle" hidden type="button" aria-controls="detail-panel" aria-expanded="false">Подробнее</button>
+<a id="live" class="live" hidden href="/?view=demo&amp;return=presentation">Перейти к живому демо</a>
+<a id="csv" hidden href="charts/benchmark-summary.csv" download>Экспорт таблицы</a>
+<progress id="progress" aria-label="Прогресс презентации"></progress>
+</footer>
+<script src="assets/web-notes.js"></script>
+<script>
+const titles = {
+  main:["PHOENIX","Одна поломка меняет весь производственный план","Пересчитать план во время простоя","Работающий прототип","От события к новому расписанию","Математика, которая управляет сменой","Что произойдёт при поломке?","Что показывают эксперименты","Как проверяли модель","Экономика без обещаний","Пилот на одном участке","Стабильное производство"],
+  tech:["Постановка задачи","Flexible Job Shop","Технологический граф","Бинарное назначение","Жёсткие ограничения","CP-SAT и Hybrid","Скользящий горизонт","Прерванная партия","Валидатор","Парный дизайн","Таблица стратегий","Абляция","Время поиска","Чувствительность экономики","Ограничения и данные"]
+};
+const $ = id => document.getElementById(id);
+const storedTimer = (()=>{try{return JSON.parse(sessionStorage.getItem("phoenix-presentation-timer") || "null")}catch{return null}})();
+let deck = "main", index = 0, improved = false, started = storedTimer?.started ?? null, elapsed = storedTimer?.elapsed ?? 0;
+if(started!==null) $("toggle-timer").textContent="Пауза таймера";
+const rememberTimer = ()=>{try{sessionStorage.setItem("phoenix-presentation-timer",JSON.stringify({started,elapsed}))}catch{}};
+const colors = window.phoenixDeck?.colors;
+if(colors) for(const [key,value] of Object.entries(colors)) document.documentElement.style.setProperty("--"+key,value);
+
+function renderDetail() {
+  const panel = $("detail-panel");
+  panel.replaceChildren();
+  if(index===1) {
+    const list = document.createElement("ol");
+    list.className="cause-flow";
+    ["Тестомес · отказ","Печь · ожидание","Упаковка · очередь","Отгрузка · задержка","Магазины · риск недопоставки"].forEach((label,step)=>{
+      const item=document.createElement("li");
+      item.textContent=label;
+      item.style.setProperty("--step",step);
+      list.append(item);
+    });
+    panel.append(list);
+    return;
+  }
+  const runs=window.phoenixDeck?.results;
+  if(!runs) return;
+  const heading=document.createElement("strong");
+  heading.textContent="Средние потери по парным синтетическим входам";
+  panel.append(heading);
+  const maximum=Math.max(...runs.map(entry=>entry.loss));
+  const format=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
+  for(const [step,entry] of runs.entries()){
+    const row=document.createElement("div");
+    row.className=entry.id==="cp_sat" ? "result-row phoenix" : "result-row";
+    const label=document.createElement("span"), bar=document.createElement("i"), value=document.createElement("strong");
+    label.textContent=entry.label;
+    bar.style.setProperty("--scale",(entry.loss/maximum*100)+"%");
+    bar.style.setProperty("--step",step);
+    bar.setAttribute("aria-hidden","true");
+    value.textContent=format.format(entry.loss)+" UZS";
+    row.append(label,bar,value);
+    panel.append(row);
+  }
+}
+function refresh() {
+  const math = deck === "main" && index === 5;
+  const title = titles[deck][index];
+  const image = $("image");
+  image.src = "assets/slides/" + deck + "-" + String(index+1).padStart(2,"0") + ".png";
+  image.alt = title;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) image.animate([{opacity:.35},{opacity:1}],{duration:240});
+  $("position").textContent = (index+1) + " / " + titles[deck].length;
+  $("pdf").href = deck === "main" ? "PHOENIX_MAIN.pdf" : "PHOENIX_TECHNICAL_APPENDIX.pdf";
+  $("live").hidden = !(deck === "main" && index === 6);
+  $("csv").hidden = !(deck === "tech" && index === 10);
+  $("example").hidden = !math;
+  const detail = deck==="main" && (index===1 || index===7);
+  $("detail-toggle").hidden = !detail;
+  $("detail-toggle").textContent = index===1 ? "Показать цепочку последствий" : "Показать сравнение стратегий";
+  $("detail-toggle").setAttribute("aria-expanded","false");
+  $("detail-panel").hidden = true;
+  if (!math) { $("teaching").hidden = true; $("example").setAttribute("aria-expanded","false"); }
+  $("previous").disabled = index === 0;
+  $("next").disabled = index === titles[deck].length-1;
+  $("jump").value = String(index);
+  $("progress").max = titles[deck].length;
+  $("progress").value = index+1;
+  $("notes").textContent = window.phoenixNotes?.[deck]?.[index] || title;
+  const fragment = "#"+deck+"-"+(index+1);
+  if (location.protocol === "file:") location.hash = fragment;
+  else history.replaceState(null,"",fragment);
+}
+function select() {
+  $("deck").value=deck;
+  $("jump").replaceChildren(...titles[deck].map((title,i)=>new Option((i+1)+" · "+title,String(i))));
+  refresh();
+}
+function move(delta) {
+  const next = Math.max(0,Math.min(titles[deck].length-1,index+delta));
+  if (next !== index) { index = next; refresh(); }
+}
+function timer() {
+  const seconds = Math.floor((elapsed + (started === null ? 0 : Date.now() - started)) / 1000);
+  $("timer").textContent = Math.floor(seconds/60).toString().padStart(2,"0") + ":" + (seconds%60).toString().padStart(2,"0");
+}
+$("deck").addEventListener("change",e=>{deck=e.target.value;index=0;select()});
+$("jump").addEventListener("change",e=>{index=Number(e.target.value);refresh()});
+$("previous").addEventListener("click",()=>move(-1));
+$("next").addEventListener("click",()=>move(1));
+$("toggle-notes").addEventListener("click",()=>{$("notes").hidden=!$("notes").hidden;$("toggle-notes").setAttribute("aria-expanded",String(!$("notes").hidden))});
+$("toggle-timer").addEventListener("click",()=>{
+  if (started === null) { started = Date.now(); $("toggle-timer").textContent="Пауза таймера"; }
+  else { elapsed += Date.now()-started; started=null; $("toggle-timer").textContent="Пуск таймера"; }
+  rememberTimer();
+  timer();
+});
+$("reset-timer").addEventListener("click",()=>{elapsed=0;started=null;$("toggle-timer").textContent="Пуск таймера";rememberTimer();timer()});
+setInterval(()=>{if(started!==null)timer()},250);
+timer();
+$("example").addEventListener("click",()=>{$("teaching").hidden=!$("teaching").hidden;$("example").setAttribute("aria-expanded",String(!$("teaching").hidden))});
+$("detail-toggle").addEventListener("click",()=>{
+  $("detail-panel").hidden=!$("detail-panel").hidden;
+  $("detail-toggle").setAttribute("aria-expanded",String(!$("detail-panel").hidden));
+  if(!$("detail-panel").hidden) renderDetail();
+});
+$("transform").addEventListener("click",()=>{
+  improved=!improved;
+  document.querySelector(".sequence").classList.toggle("improved",improved);
+  $("loss").textContent=improved ? "A → B → C · Loss 0 · 45 мин" : "C → B → A · Loss 75 · 45 мин";
+  $("transform").textContent=improved ? "Вернуть исходную очередь" : "Оптимизировать очередь";
+});
+$("fullscreen").disabled=!document.fullscreenEnabled;
+$("fullscreen").addEventListener("click",()=>void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(()=>undefined));
+document.addEventListener("keydown",event=>{
+  if (event.altKey||event.ctrlKey||event.metaKey||["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName)) return;
+  if (["ArrowRight","PageDown"].includes(event.key)) {event.preventDefault();move(1)}
+  if (["ArrowLeft","PageUp"].includes(event.key)) {event.preventDefault();move(-1)}
+});
+const state=location.hash.match(/^#(main|tech)-(\d+)$/);
+if(state){deck=state[1];index=Math.max(0,Math.min(titles[deck].length-1,Number(state[2])-1))}
+if(location.protocol==="file:") $("live").href="http://127.0.0.1:8000/?view=demo&return=presentation";
+select();
+</script>
+</body>
+</html>

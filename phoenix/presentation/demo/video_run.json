@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "scenario": "Normal Production",
+  "fault": "MX-01",
+  "time": 15,
+  "actual": {
+    "metrics": {
+      "weighted_tardiness": {
+        "baseline": 532,
+        "phoenix": 479,
+        "improvement": 53,
+        "relative_improvement": 0.09962406015037593
+      },
+      "economic_loss": {
+        "baseline": 34741,
+        "phoenix": 31015,
+        "improvement": 3726,
+        "relative_improvement": 0.10725079876802625
+      },
+      "on_time_rate": {
+        "baseline": 0.25,
+        "phoenix": 0.375,
+        "improvement": 0.125,
+        "relative_improvement": 0.5
+      },
+      "on_time_quantity_rate": {
+        "baseline": 0.21739130434782608,
+        "phoenix": 0.41106719367588934,
+        "improvement": 0.19367588932806326,
+        "relative_improvement": 0.890909090909091
+      },
+      "plan_rate": {
+        "baseline": 1,
+        "phoenix": 1,
+        "improvement": 0,
+        "relative_improvement": 0
+      },
+      "total_tardiness": {
+        "baseline": 121,
+        "phoenix": 131,
+        "improvement": -10,
+        "relative_improvement": -0.08264462809917356
+      },
+      "max_tardiness": {
+        "baseline": 32,
+        "phoenix": 65,
+        "improvement": -33,
+        "relative_improvement": -1.03125
+      },
+      "wasted_quantity": {
+        "baseline": 0,
+        "phoenix": 0,
+        "improvement": 0,
+        "relative_improvement": null
+      },
+      "cost": {
+        "baseline": 6884,
+        "phoenix": 6921,
+        "improvement": -37,
+        "relative_improvement": -0.00537478210342824
+      },
+      "computational_time_ms": {
+        "baseline": 24.235013000179606,
+        "phoenix": 5203.271774998939,
+        "improvement": -5179.036761998759,
+        "relative_improvement": -213.70059764194792
+      }
+    },
+    "recovered_on_time_jobs": [
+      "J-005"
+    ],
+    "lost_on_time_jobs": [],
+    "net_extra_on_time_quantity": 49
+  }
+}

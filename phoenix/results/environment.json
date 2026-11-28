@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-7.3.6-arch1-1-x86_64-with-glibc2.44",
+  "cpu": "Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz",
+  "dependencies": {
+    "ortools": "9.15.6755",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "pydantic": "2.14.4",
+    "networkx": "3.7",
+    "fastapi": "0.165.0",
+    "matplotlib": "3.11.2"
+  },
+  "git_commit": "99d29931ba98aef41e8722aa93b2dc7e35010ffa",
+  "working_tree_changed": true,
+  "algorithm_version": "phoenix-v0.4",
+  "source_sha256": "cd2d2a24d6267958ee9069c700ea371ecab4c2096746998ba067aded7e992770"
+}

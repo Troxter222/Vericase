@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phoenix-scheduling"
+version = "0.1.0"
+description = "Production scheduling and equipment failure recovery"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+phoenix-core = "phoenix.core:main"
+phoenix-dashboard = "phoenix.api.main:main"
+
+[tool.setuptools]
+packages = [
+    "phoenix",
+    "phoenix.api",
+    "phoenix.evaluation",
+    "phoenix.frontend",
+    "phoenix.models",
+    "phoenix.optimization",
+    "phoenix.simulation",
+]
+package-dir = {"phoenix.frontend" = "frontend"}
+
+[tool.setuptools.package-data]
+"phoenix.frontend" = ["*.html", "*.js", "*.css", "*.svg", "*.woff2", "*-OFL.txt"]
