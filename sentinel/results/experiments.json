@@ -1,0 +1,984 @@
+{
+  "version": "1.0.0",
+  "runs": 2700,
+  "seeds": 30,
+  "methods": {
+    "Пороги": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 648,
+      "missed": 1152,
+      "false_alerts": 60,
+      "false_alerts_no_failure": 60,
+      "precision": 0.9152542372881356,
+      "recall": 0.36,
+      "detection_rate": 0.36,
+      "missed_failure_rate": 0.64,
+      "false_negative_rate": 0.64,
+      "f1": 0.5167464114832536,
+      "false_positive_rate": 0.06666666666666667,
+      "lead": {
+        "median": 20.0,
+        "p10": 14.0,
+        "p90": 24.0
+      },
+      "latency": {
+        "median": 34.0,
+        "p10": 26.0,
+        "p90": 42.0
+      }
+    },
+    "Z-score": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 1800,
+      "missed": 0,
+      "false_alerts": 348,
+      "false_alerts_no_failure": 348,
+      "precision": 0.8379888268156425,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.9118541033434651,
+      "false_positive_rate": 0.38666666666666666,
+      "lead": {
+        "median": 36.0,
+        "p10": 19.4,
+        "p90": 44.2
+      },
+      "latency": {
+        "median": 18.0,
+        "p10": 12.0,
+        "p90": 30.0
+      }
+    },
+    "EWMA": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 1800,
+      "missed": 0,
+      "false_alerts": 406,
+      "false_alerts_no_failure": 406,
+      "precision": 0.8159564823209429,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.8986520219670494,
+      "false_positive_rate": 0.45111111111111113,
+      "lead": {
+        "median": 34.0,
+        "p10": 19.4,
+        "p90": 42.0
+      },
+      "latency": {
+        "median": 22.0,
+        "p10": 16.0,
+        "p90": 32.0
+      }
+    },
+    "Тепловой остаток": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 1286,
+      "missed": 514,
+      "false_alerts": 150,
+      "false_alerts_no_failure": 150,
+      "precision": 0.8955431754874652,
+      "recall": 0.7144444444444444,
+      "detection_rate": 0.7144444444444444,
+      "missed_failure_rate": 0.28555555555555556,
+      "false_negative_rate": 0.28555555555555556,
+      "f1": 0.7948084054388134,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 16.0,
+        "p10": 6.0,
+        "p90": 28.0
+      },
+      "latency": {
+        "median": 38.0,
+        "p10": 22.0,
+        "p90": 52.0
+      }
+    },
+    "SANN без времени": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 1707,
+      "missed": 93,
+      "false_alerts": 150,
+      "false_alerts_no_failure": 150,
+      "precision": 0.9192245557350566,
+      "recall": 0.9483333333333334,
+      "detection_rate": 0.9483333333333334,
+      "missed_failure_rate": 0.051666666666666666,
+      "false_negative_rate": 0.051666666666666666,
+      "f1": 0.933552091878589,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 30.0,
+        "p10": 8.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 46.0
+      }
+    },
+    "SANN": {
+      "runs": 2700,
+      "failures": 1800,
+      "early": 1770,
+      "missed": 30,
+      "false_alerts": 150,
+      "false_alerts_no_failure": 150,
+      "precision": 0.921875,
+      "recall": 0.9833333333333333,
+      "detection_rate": 0.9833333333333333,
+      "missed_failure_rate": 0.016666666666666666,
+      "false_negative_rate": 0.016666666666666666,
+      "f1": 0.9516129032258065,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 30.0,
+        "p10": 10.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 42.0
+      }
+    }
+  },
+  "devices": {
+    "CL-01": {
+      "runs": 540,
+      "failures": 360,
+      "early": 360,
+      "missed": 0,
+      "false_alerts": 30,
+      "false_alerts_no_failure": 30,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.96,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 29.0,
+        "p10": 8.0,
+        "p90": 38.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 44.2
+      }
+    },
+    "FM-01": {
+      "runs": 540,
+      "failures": 360,
+      "early": 330,
+      "missed": 30,
+      "false_alerts": 30,
+      "false_alerts_no_failure": 30,
+      "precision": 0.9166666666666666,
+      "recall": 0.9166666666666666,
+      "detection_rate": 0.9166666666666666,
+      "missed_failure_rate": 0.08333333333333333,
+      "false_negative_rate": 0.08333333333333333,
+      "f1": 0.9166666666666666,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 30.0,
+        "p10": 14.0,
+        "p90": 36.0
+      },
+      "latency": {
+        "median": 26.0,
+        "p10": 18.0,
+        "p90": 42.0
+      }
+    },
+    "MT-01": {
+      "runs": 540,
+      "failures": 360,
+      "early": 360,
+      "missed": 0,
+      "false_alerts": 30,
+      "false_alerts_no_failure": 30,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.96,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 29.0,
+        "p10": 14.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 40.0
+      }
+    },
+    "MX-02": {
+      "runs": 540,
+      "failures": 360,
+      "early": 360,
+      "missed": 0,
+      "false_alerts": 30,
+      "false_alerts_no_failure": 30,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.96,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 31.0,
+        "p10": 18.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 36.0
+      }
+    },
+    "OV-01": {
+      "runs": 540,
+      "failures": 360,
+      "early": 360,
+      "missed": 0,
+      "false_alerts": 30,
+      "false_alerts_no_failure": 30,
+      "precision": 0.9230769230769231,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 0.96,
+      "false_positive_rate": 0.16666666666666666,
+      "lead": {
+        "median": 29.0,
+        "p10": 12.0,
+        "p90": 38.0
+      },
+      "latency": {
+        "median": 24.0,
+        "p10": 16.0,
+        "p90": 42.0
+      }
+    }
+  },
+  "cases": {
+    "bearing": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 28.0,
+        "p10": 24.0,
+        "p90": 30.0
+      },
+      "latency": {
+        "median": 22.0,
+        "p10": 20.0,
+        "p90": 26.0
+      }
+    },
+    "cooling": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 20.0,
+        "p10": 16.0,
+        "p90": 22.0
+      },
+      "latency": {
+        "median": 44.0,
+        "p10": 42.0,
+        "p90": 48.0
+      }
+    },
+    "drive": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 38.0,
+        "p10": 36.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 18.0,
+        "p10": 16.0,
+        "p90": 20.0
+      }
+    },
+    "fan": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 34.0,
+        "p10": 32.0,
+        "p90": 34.0
+      },
+      "latency": {
+        "median": 16.0,
+        "p10": 16.0,
+        "p90": 18.0
+      }
+    },
+    "fast_bearing": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 8.0,
+        "p10": 6.0,
+        "p90": 8.0
+      },
+      "latency": {
+        "median": 16.0,
+        "p10": 16.0,
+        "p90": 18.0
+      }
+    },
+    "friction": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 34.0,
+        "p10": 31.8,
+        "p90": 36.0
+      },
+      "latency": {
+        "median": 26.0,
+        "p10": 24.0,
+        "p90": 28.2
+      }
+    },
+    "healthy": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": null,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "healthy_variation": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": null,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "imbalance": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 38.0,
+        "p10": 36.0,
+        "p90": 40.0
+      },
+      "latency": {
+        "median": 22.0,
+        "p10": 20.0,
+        "p90": 24.0
+      }
+    },
+    "missing": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": null,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "multiple": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 32.0,
+        "p10": 30.0,
+        "p90": 34.0
+      },
+      "latency": {
+        "median": 16.0,
+        "p10": 14.0,
+        "p90": 18.0
+      }
+    },
+    "noise": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": null,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "normal_load": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": null,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": null,
+      "false_positive_rate": 0.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "overheat": {
+      "runs": 150,
+      "failures": 150,
+      "early": 120,
+      "missed": 30,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "detection_rate": 0.8,
+      "missed_failure_rate": 0.2,
+      "false_negative_rate": 0.2,
+      "f1": 0.8888888888888888,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 14.0,
+        "p10": 10.0,
+        "p90": 18.0
+      },
+      "latency": {
+        "median": 40.0,
+        "p10": 36.0,
+        "p90": 44.0
+      }
+    },
+    "overload": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 26.0,
+        "p10": 18.0,
+        "p90": 28.0
+      },
+      "latency": {
+        "median": 28.0,
+        "p10": 26.0,
+        "p90": 36.0
+      }
+    },
+    "sensor": {
+      "runs": 150,
+      "failures": 0,
+      "early": 0,
+      "missed": 0,
+      "false_alerts": 150,
+      "false_alerts_no_failure": 150,
+      "precision": 0.0,
+      "recall": null,
+      "detection_rate": null,
+      "missed_failure_rate": null,
+      "false_negative_rate": null,
+      "f1": 0.0,
+      "false_positive_rate": 1.0,
+      "lead": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      },
+      "latency": {
+        "median": null,
+        "p10": null,
+        "p90": null
+      }
+    },
+    "slow_bearing": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 52.0,
+        "p10": 48.0,
+        "p90": 54.0
+      },
+      "latency": {
+        "median": 36.0,
+        "p10": 34.0,
+        "p90": 40.0
+      }
+    },
+    "unseen": {
+      "runs": 150,
+      "failures": 150,
+      "early": 150,
+      "missed": 0,
+      "false_alerts": 0,
+      "false_alerts_no_failure": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "detection_rate": 1.0,
+      "missed_failure_rate": 0.0,
+      "false_negative_rate": 0.0,
+      "f1": 1.0,
+      "false_positive_rate": null,
+      "lead": {
+        "median": 26.0,
+        "p10": 20.0,
+        "p90": 28.0
+      },
+      "latency": {
+        "median": 30.0,
+        "p10": 28.0,
+        "p90": 36.0
+      }
+    }
+  },
+  "inference_us": {
+    "mean": 40.169284,
+    "median": 39.54,
+    "p10": 39.21,
+    "p90": 40.18
+  },
+  "maintenance": [
+    {
+      "case": "bearing",
+      "baseline": "reactive",
+      "side": "SANN",
+      "planned": 20.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 620000.0,
+      "cost": 830000.0,
+      "lost": 8.39999999999985,
+      "output": 71.40000000000015
+    },
+    {
+      "case": "bearing",
+      "baseline": "reactive",
+      "side": "reactive",
+      "planned": 0.0,
+      "unplanned": 60.0,
+      "failures": 1.0,
+      "maintenance_cost": 0.0,
+      "cost": 5409000.0,
+      "lost": 24.359999999999907,
+      "output": 55.44000000000009
+    },
+    {
+      "case": "bearing",
+      "baseline": "threshold",
+      "side": "SANN",
+      "planned": 20.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 620000.0,
+      "cost": 830000.0,
+      "lost": 8.39999999999985,
+      "output": 71.40000000000015
+    },
+    {
+      "case": "bearing",
+      "baseline": "threshold",
+      "side": "threshold",
+      "planned": 0.0,
+      "unplanned": 60.0,
+      "failures": 1.0,
+      "maintenance_cost": 0.0,
+      "cost": 5409000.0,
+      "lost": 24.359999999999907,
+      "output": 55.44000000000009
+    },
+    {
+      "case": "cooling",
+      "baseline": "reactive",
+      "side": "SANN",
+      "planned": 16.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 460000.0,
+      "cost": 628000.0,
+      "lost": 6.7199999999998425,
+      "output": 73.08000000000015
+    },
+    {
+      "case": "cooling",
+      "baseline": "reactive",
+      "side": "reactive",
+      "planned": 0.0,
+      "unplanned": 60.0,
+      "failures": 1.0,
+      "maintenance_cost": 0.0,
+      "cost": 5409000.0,
+      "lost": 24.359999999999907,
+      "output": 55.44000000000009
+    },
+    {
+      "case": "cooling",
+      "baseline": "threshold",
+      "side": "SANN",
+      "planned": 16.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 460000.0,
+      "cost": 628000.0,
+      "lost": 6.7199999999998425,
+      "output": 73.08000000000015
+    },
+    {
+      "case": "cooling",
+      "baseline": "threshold",
+      "side": "threshold",
+      "planned": 0.0,
+      "unplanned": 60.0,
+      "failures": 1.0,
+      "maintenance_cost": 0.0,
+      "cost": 5409000.0,
+      "lost": 24.359999999999907,
+      "output": 55.44000000000009
+    },
+    {
+      "case": "load",
+      "baseline": "reactive",
+      "side": "SANN",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 102707.0,
+      "lost": 4.108280713797157,
+      "output": 75.69171928620284
+    },
+    {
+      "case": "load",
+      "baseline": "reactive",
+      "side": "reactive",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 102707.0,
+      "lost": 4.108280713797157,
+      "output": 75.69171928620284
+    },
+    {
+      "case": "load",
+      "baseline": "threshold",
+      "side": "SANN",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 102707.0,
+      "lost": 4.108280713797157,
+      "output": 75.69171928620284
+    },
+    {
+      "case": "load",
+      "baseline": "threshold",
+      "side": "threshold",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 102707.0,
+      "lost": 4.108280713797157,
+      "output": 75.69171928620284
+    },
+    {
+      "case": "missing",
+      "baseline": "reactive",
+      "side": "SANN",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 0.0,
+      "lost": 0.0,
+      "output": 79.80000000000018
+    },
+    {
+      "case": "missing",
+      "baseline": "reactive",
+      "side": "reactive",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 0.0,
+      "lost": 0.0,
+      "output": 79.80000000000018
+    },
+    {
+      "case": "missing",
+      "baseline": "threshold",
+      "side": "SANN",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 0.0,
+      "lost": 0.0,
+      "output": 79.80000000000018
+    },
+    {
+      "case": "missing",
+      "baseline": "threshold",
+      "side": "threshold",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 0.0,
+      "lost": 0.0,
+      "output": 79.80000000000018
+    },
+    {
+      "case": "sensor",
+      "baseline": "reactive",
+      "side": "SANN",
+      "planned": 18.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 540000.0,
+      "cost": 729000.0,
+      "lost": 7.559999999999846,
+      "output": 72.24000000000015
+    },
+    {
+      "case": "sensor",
+      "baseline": "reactive",
+      "side": "reactive",
+      "planned": 0.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 0.0,
+      "cost": 0.0,
+      "lost": 0.0,
+      "output": 79.80000000000018
+    },
+    {
+      "case": "sensor",
+      "baseline": "threshold",
+      "side": "SANN",
+      "planned": 18.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 540000.0,
+      "cost": 729000.0,
+      "lost": 7.559999999999846,
+      "output": 72.24000000000015
+    },
+    {
+      "case": "sensor",
+      "baseline": "threshold",
+      "side": "threshold",
+      "planned": 28.0,
+      "unplanned": 0.0,
+      "failures": 0.0,
+      "maintenance_cost": 850000.0,
+      "cost": 1144000.0,
+      "lost": 11.759999999999861,
+      "output": 68.04000000000013
+    }
+  ]
+}
