@@ -1,0 +1,44 @@
+name: Pages
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "phoenix/presentation/**", "sentinel/presentation/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/phoenix _site/sentinel
+          cp -r site/. _site/
+          rsync -a --exclude='*.md' --exclude='*.pptx' --exclude='assets/*.py' --exclude='assets/*.cjs' \
+            phoenix/presentation/ _site/phoenix/presentation/
+          rsync -a --exclude='*.md' --exclude='*.pptx' \
+            sentinel/presentation/ _site/sentinel/presentation/
+          # The live dashboard needs the backend; on Pages point "live demo" to the recorded demo.
+          sed -i 's#href="/?view=demo&amp;return=presentation"#href="demo/PHOENIX_DEMO_FALLBACK.mp4"#; s#Перейти к живому демо#Смотреть запись демо#' \
+            _site/phoenix/presentation/index.html
+          sed -i '/if(location.protocol==="file:") \$("live").href=/d' _site/phoenix/presentation/index.html
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

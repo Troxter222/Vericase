@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>Vericase · SAFIA</title>
+<link rel="icon" href="phoenix/presentation/assets/phoenix-mark.svg" type="image/svg+xml">
+<style>
+:root{--base:#FAF7F2;--surface:#FFFDFC;--line:#E7DED2;--accent:#D5B26F;--ink:#503522;--muted:#65574B;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--base)}
+*{box-sizing:border-box}body{margin:0}
+main{max-width:1120px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 6px;letter-spacing:.02em}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line);display:block}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+h2{margin:0;font-size:1.25rem;letter-spacing:.08em}
+.body p{margin:0;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+a.btn{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--surface)}
+a.btn.primary{background:var(--accent);font-weight:650;border-color:var(--accent)}
+a.btn:hover{border-color:var(--ink)}a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.note{margin-top:32px;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:.92rem}
+.note code{background:var(--surface);padding:1px 5px;border-radius:5px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.shots img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+h3{margin:40px 0 0;font-size:1.05rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Vericase · SAFIA</h1>
+<p class="lead">Два инженерных прототипа для кондитерской фабрики. <strong>PHOENIX</strong> пересчитывает производственный план при отказе. <strong>SENTINEL</strong> ищет ранние признаки деградации оборудования и помогает выбрать проверку.</p>
+
+<div class="grid">
+<article class="card">
+<img src="phoenix/presentation/screenshots/01-overview.png" alt="Диспетчерская SAFIA PHOENIX">
+<div class="body">
+<h2>PHOENIX</h2>
+<p>Цифровой двойник и диспетчерская. Расписание партий на CP-SAT с пересчётом назначений при изменении доступности ресурсов.</p>
+<div class="links">
+<a class="btn primary" href="phoenix/presentation/">Веб-презентация</a>
+<a class="btn" href="phoenix/presentation/demo/PHOENIX_DEMO_FALLBACK.mp4">Запись демо</a>
+<a class="btn" href="phoenix/presentation/PHOENIX_MAIN.pdf">PDF</a>
+<a class="btn" href="phoenix/presentation/PHOENIX_TECHNICAL_APPENDIX.pdf">Тех. приложение</a>
+<a class="btn" href="phoenix/presentation/PHOENIX_EXECUTIVE_SUMMARY.pdf">Executive summary</a>
+</div>
+</div>
+</article>
+<article class="card">
+<img src="sentinel/presentation/assets/factory.png" alt="Интерактивная модель фабрики SAFIA SENTINEL">
+<div class="body">
+<h2>SENTINEL</h2>
+<p>3D-фабрика и диагностика. Моделирует температуру, вибрацию и ток; сеть SANN показывает, какие измерения повлияли на предупреждение.</p>
+<div class="links">
+<a class="btn primary" href="sentinel/presentation/SENTINEL_MAIN.pdf">Презентация (PDF)</a>
+<a class="btn" href="sentinel/presentation/SENTINEL_TECHNICAL_APPENDIX.pdf">Тех. приложение</a>
+</div>
+</div>
+</article>
+</div>
+
+<h3>Скриншоты PHOENIX</h3>
+<div class="shots">
+<a href="phoenix/presentation/screenshots/02-digital-twin.png"><img loading="lazy" src="phoenix/presentation/screenshots/02-digital-twin.png" alt="Цифровой двойник"></a>
+<a href="phoenix/presentation/screenshots/03-production-schedule.png"><img loading="lazy" src="phoenix/presentation/screenshots/03-production-schedule.png" alt="Производственное расписание"></a>
+<a href="phoenix/presentation/screenshots/04b-demo-comparison.png"><img loading="lazy" src="phoenix/presentation/screenshots/04b-demo-comparison.png" alt="Сравнение в демо-режиме"></a>
+<a href="phoenix/presentation/screenshots/05-optimization-lab.png"><img loading="lazy" src="phoenix/presentation/screenshots/05-optimization-lab.png" alt="Лаборатория оптимизации"></a>
+<a href="phoenix/presentation/screenshots/06-benchmark.png"><img loading="lazy" src="phoenix/presentation/screenshots/06-benchmark.png" alt="Бенчмарк"></a>
+<a href="phoenix/presentation/screenshots/07-business-impact.png"><img loading="lazy" src="phoenix/presentation/screenshots/07-business-impact.png" alt="Бизнес-эффект"></a>
+</div>
+
+<p class="note">Интерактивные панели обоих прототипов работают с Python-бэкендом (FastAPI, CP-SAT, WebSocket), поэтому на этой статической странице их нет. Запуск локально описан в <a href="https://github.com/Troxter222/Vericase#быстрый-запуск">README</a>.</p>
+</main>
+</body>
+</html>
